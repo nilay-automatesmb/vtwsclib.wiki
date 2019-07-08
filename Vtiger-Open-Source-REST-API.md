@@ -31,7 +31,7 @@ GET endpoint/describe?elementType=moduleName
 While using client libraries use the doDescribe operation with the module name as parameter.
 
 
-ListTypes
+**ListTypes**
 
 This operation will provide you list of all the Modules to which the authenticated user has access to.
 
@@ -39,7 +39,7 @@ GET endpoint/listtypes
 
 While using client libraries use the doList operation.
 
-Create
+**Create**
 
 this operation is used to create records into the CRM.
 
@@ -51,7 +51,7 @@ element=convert_into_json_string ({field1: value1, field2=value2})
 While using the client libraries use the doCreate operation with the module name and the JSON encoded field name => field value map.
 
 
-Retrieve
+**Retrieve**
 
 This operation is used to fetch a particular record by its id.
 
@@ -60,10 +60,10 @@ GET endpoint/retrieve?id=record_id
 While using the client libraries use the doRetrieve operation with the record ID as parameter.
 
 
-Update
+**Update**
 
 This operation is used to update the values of a particular Record.
-Note: it is required that all the fields are included in teh request, if a field is not included it values is overwritten to blank. TO update only specific fields, use the Revise operation.
+Note: it is required that all the fields are included in the request, if a field is not included it values is overwritten to blank. TO update only specific fields, use the Revise operation.
 
 POST endpoint/update
 
@@ -73,6 +73,16 @@ element=convert_into_json_string({id:record_id, field1:revalue1, field2:value2})
 While using the client libraries use the doUpdate operation with the JSON encoded field name => field value map, it must contain "id" of the record as a key value pair.
 
 
+**Revise**
+
+Similar to Update operation this operation is used to update the values of a particular Record. Unlike update operation where all the fields should be mapped, in Revise operation key value map should be only for the specific fields that needs to be updated.
+
+POST endpoint/revise
+
+element=convert_into_json_string({id:record_id, field1:revalue1, field2:value2})
+
+
+Note: id of the record is always required
 
 
 
