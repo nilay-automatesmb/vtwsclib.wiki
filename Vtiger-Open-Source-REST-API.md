@@ -1285,6 +1285,83 @@ GET endpoint/retrieve?id=record_id
 
 While using the client libraries use the doRetrieve operation with the record ID as parameter.
 
+**Response**
+
+A sample response looks like:
+
+`Array`
+`(`
+    `[salutationtype] => `
+    `[firstname] => Karthik`
+    `[contact_no] => CON1`
+    `[phone] => 9922992288`
+    `[lastname] => Srinivasa`
+    `[mobile] => 9922992288`
+    `[account_id] => `
+    `[homephone] => 9922992288`
+    `[leadsource] => `
+    `[otherphone] => 9922992288`
+    `[title] => `
+    `[fax] => `
+    `[department] => `
+    `[birthday] => 2019-05-01`
+    `[email] => `
+    `[contact_id] => `
+    `[assistant] => `
+    `[secondaryemail] => `
+    `[assistantphone] => `
+    `[donotcall] => 0`
+    `[emailoptout] => 0`
+    `[assigned_user_id] => 19x1`
+    `[reference] => 0`
+    `[notify_owner] => 0`
+    `[createdtime] => 2019-05-03 16:46:03`
+    `[modifiedtime] => 2019-05-03 16:46:03`
+    `[modifiedby] => 19x1`
+    `[portal] => 0`
+    `[support_start_date] => 2019-05-03`
+    `[support_end_date] => 2020-05-03`
+    `[mailingstreet] => `
+    `[otherstreet] => `
+    `[mailingcity] => `
+    `[othercity] => `
+    `[mailingstate] => `
+    `[otherstate] => `
+    `[mailingzip] => `
+    `[otherzip] => `
+    `[mailingcountry] => `
+    `[othercountry] => `
+    `[mailingpobox] => `
+    `[otherpobox] => `
+    `[imagename] => `
+    `[description] => Test`
+    `[isconvertedfromlead] => 0`
+    `[source] => CRM`
+    `[starred] => 0`
+    `[tags] => `
+    `[cf_852] => `
+    `[cf_854] => `
+    `[cf_856] => `
+    `[cf_858] => `
+    `[cf_860] => `
+    `[cf_862] => `
+    `[cf_864] => `
+    `[cf_866] => `
+    `[cf_868] => `
+    `[cf_870] => `
+    `[id] => 12x2`
+    `[label] => Karthik Srinivasa`
+`)`
+
+A generalized data structure would be:
+
+`Array(`
+      `<fieldname>  => <value>,`
+      `<id>  =>  <webservice format record ID>,`
+      `<label>  => <label/indentifier value for this record>`
+`)`
+
+
 
 **Update**
 
