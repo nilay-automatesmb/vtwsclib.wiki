@@ -1659,7 +1659,7 @@ Array
 )
 ```
 
-Observe that we have not passed any mandatory field value int eh above call.
+Observe that we have not passed any mandatory field value in the above call.
 
 Note: id of the record is always required
 
