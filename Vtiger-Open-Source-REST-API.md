@@ -35,6 +35,7 @@ While using client libraries use the doDescribe operation with the module name a
 
 A sample response would look like:
 
+```php
 `Array`
 `(`
     `[label] => Contacts`
@@ -1132,9 +1133,11 @@ A sample response would look like:
     `[allowDuplicates] => 1`
     `[labelFields] => firstname,lastname`
 `)`
+```
 
 A generalized data structure for the response would be:
 
+```php
 `Array`
 `(`
     `[label] => <Translated Module Name>`
@@ -1149,9 +1152,10 @@ A generalized data structure for the response would be:
     `[allowDuplicates] => <Does this module allows to create duplicate records>`
     `[labelFields] => <Record identifer fields for this Module>`
 `)`
-
+```
 The Fields subarray would contain an array for each field. The Field array might contain some specific attributes based on the UIType. In general, the field subarray has the following structure:
 
+```php
 `[fields] => Array`
     `(`
        `[0] => Array`
@@ -1170,9 +1174,11 @@ The Fields subarray would contain an array for each field. The Field array might
                     `[default] => <default value for this field>`
                 `)`
 
+```
 
 Structure for Picklist field:
 
+```php
 `[8] => Array`
                 `(`
                     `[name] => <internal fieldname>`
@@ -1218,19 +1224,23 @@ Structure for Picklist field:
                     `[default] => <default value for this field>`
                 `)`
 
+```
 
 Similarly, for Date field, the specific attributes are:
 
+```php
 `[type] => Array`
                         `(`
                             `[format] => <user's preferred date format>`
                             `[name] => date`
                         `)`
+```
 
 Note: while creating records, date format to be used is yyyy-mm-dd
 
 Reference Field:
 
+```php
 `[type] => Array`
                         `(`
                             `[refersTo] => Array     `
@@ -1242,15 +1252,18 @@ Reference Field:
 
                             `[name] => reference`
                         `)`
+```
 
 "refersTo" is a sub-array which contains list of all the modules that this field refers to.
 
 Owner field:
 
+```php
 ` [type] => Array`
                         `(`
                             `[name] => owner`
                         `)`
+```
 
 Note: owner field acts like picklist field, but the values are the list of Users and Groups
 
@@ -1289,6 +1302,7 @@ While using the client libraries use the doRetrieve operation with the record ID
 
 A sample response looks like:
 
+```php
 `Array`
 `(`
     `[salutationtype] => `
@@ -1352,14 +1366,17 @@ A sample response looks like:
     `[id] => 12x2`
     `[label] => Karthik Srinivasa`
 `)`
+```
 
 A generalized data structure would be:
 
+```php
 `Array(`
       `<fieldname>  => <value>,`
       `<id>  =>  <webservice format record ID>,`
       `<label>  => <label/indentifier value for this record>`
 `)`
+```
 
 
 
@@ -1376,6 +1393,7 @@ element=convert_into_json_string({id:record_id, field1:revalue1, field2:value2})
 While using the client libraries use the doUpdate operation with the JSON encoded field name => field value map, it must contain "id" of the record as a key value pair.
 
 Sample Request:
+
 ```PHP
 Array(
             'salutationtype' => 'Mr.', 
@@ -1561,7 +1579,7 @@ Array(
 ```
 
 Response:
-``php
+```php
 (
     [code] => MANDATORY_FIELDS_MISSING
     [message] => cf_872 does not have a value
