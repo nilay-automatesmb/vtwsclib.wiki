@@ -1366,7 +1366,7 @@ A generalized data structure would be:
 **Update**
 
 This operation is used to update the values of a particular Record.
-Note: it is required that all the fields are included in the request, if a field is not included it values is overwritten to blank. TO update only specific fields, use the Revise operation.
+Note: it is required that all the Mandatory fields are included in the request, if a Mandatory field is not included the API call would throw an exception. And the values of the fields which were not included remain as it is.
 
 POST endpoint/update
 
@@ -1375,15 +1375,291 @@ element=convert_into_json_string({id:record_id, field1:revalue1, field2:value2})
 
 While using the client libraries use the doUpdate operation with the JSON encoded field name => field value map, it must contain "id" of the record as a key value pair.
 
+Sample Request:
+```PHP
+Array(
+            'salutationtype' => 'Mr.', 
+            'firstname' => 'Test',
+            'phone' => '',
+            'lastname' => '001',
+            'mobile' => '',
+            'account_id' => '', 
+            'homephone' => '',
+            'leadsource' => '',
+            'otherphone' => '',
+            'title' => '',
+            'fax' => '',
+            'department' => '', 
+            'birthday' => '',
+            'email' => '',
+            'contact_id' => '', 
+            'assistant' => '',
+            'secondaryemail' => '', 
+            'assistantphone' => '',
+            'donotcall' => 0,
+            'emailoptout' => 0,
+            'assigned_user_id' => '19x1',
+            'reference' => 0,
+            'notify_owner' => 0,
+            'portal' => 0,
+            'support_start_date' => '', 
+            'support_end_date' => '',
+            'mailingstreet' => '',
+            'otherstreet' => '',
+            'mailingcity' => '',
+            'othercity' => '',
+            'mailingstate' => '',
+            'otherstate' => '',
+            'mailingzip' => '',
+            'otherzip' => '',
+            'mailingcountry' => '', 
+            'othercountry' => '',
+            'mailingpobox' => '',
+            'otherpobox' => '',
+            'imagename' => '',
+            'description' => '',
+            'cf_852' => '',
+            'cf_854' => '',
+            'cf_856' => '',
+            'cf_858' => '',
+            'cf_860' => '',
+            'cf_862' => '',
+            'cf_864' => '',
+            'cf_866' => '',
+            'cf_868' => '',
+            'cf_870' => '',
+            'cf_872' => '00:00',
+            'id' => '12x16'
+        );
+```
+
+Response: response would be the updated record,
+
+```php
+Array
+(
+    [salutationtype] => Mr.
+    [firstname] => Test
+    [contact_no] => CON15
+    [phone] => 
+    [lastname] => 001
+    [mobile] => 
+    [account_id] => 
+    [homephone] => 
+    [leadsource] => 
+    [otherphone] => 
+    [title] => 
+    [fax] => 
+    [department] => 
+    [birthday] => 
+    [email] => 
+    [contact_id] => 
+    [assistant] => 
+    [secondaryemail] => 
+    [assistantphone] => 
+    [donotcall] => 0
+    [emailoptout] => 0
+    [assigned_user_id] => 19x1
+    [reference] => 0
+    [notify_owner] => 0
+    [createdtime] => 2019-05-05 19:20:48
+    [modifiedtime] => 2019-08-05 14:13:31
+    [modifiedby] => 19x1
+    [portal] => 0
+    [support_start_date] => 
+    [support_end_date] => 
+    [mailingstreet] => 
+    [otherstreet] => 
+    [mailingcity] => 
+    [othercity] => 
+    [mailingstate] => 
+    [otherstate] => 
+    [mailingzip] => 
+    [otherzip] => 
+    [mailingcountry] => 
+    [othercountry] => 
+    [mailingpobox] => 
+    [otherpobox] => 
+    [imagename] => 
+    [description] => 
+    [isconvertedfromlead] => 0
+    [source] => WEBSERVICE
+    [starred] => 0
+    [tags] => 
+    [cf_852] => 
+    [cf_854] => 
+    [cf_856] => 
+    [cf_858] => 
+    [cf_860] => 
+    [cf_862] => 
+    [cf_864] => 
+    [cf_866] => 
+    [cf_868] => 
+    [cf_870] => 
+    [cf_872] => 00:00
+    [id] => 12x16
+)
+```
+
+**Note:**
+Below is a sample request where we are not passing value of the 'firstname' and a custom mandatory field 'cf_872'. The API call throws an exception and the value of firstname remains as it is:
+
+Request data:
+```php
+Array(
+            'salutationtype' => 'Mr.', 
+            'phone' => '',
+            'lastname' => '001',
+            'mobile' => '',
+            'account_id' => '', 
+            'homephone' => '',
+            'leadsource' => '',
+            'otherphone' => '',
+            'title' => '',
+            'fax' => '',
+            'department' => '', 
+            'birthday' => '',
+            'email' => '',
+            'contact_id' => '', 
+            'assistant' => '',
+            'secondaryemail' => '', 
+            'assistantphone' => '',
+            'donotcall' => 0,
+            'emailoptout' => 0,
+            'assigned_user_id' => '19x1',
+            'reference' => 0,
+            'notify_owner' => 0,
+            'portal' => 0,
+            'support_start_date' => '', 
+            'support_end_date' => '',
+            'mailingstreet' => '',
+            'otherstreet' => '',
+            'mailingcity' => '',
+            'othercity' => '',
+            'mailingstate' => '',
+            'otherstate' => '',
+            'mailingzip' => '',
+            'otherzip' => '',
+            'mailingcountry' => '', 
+            'othercountry' => '',
+            'mailingpobox' => '',
+            'otherpobox' => '',
+            'imagename' => '',
+            'description' => '',
+            'cf_852' => '',
+            'cf_854' => '',
+            'cf_856' => '',
+            'cf_858' => '',
+            'cf_860' => '',
+            'cf_862' => '',
+            'cf_864' => '',
+            'cf_866' => '',
+            'cf_868' => '',
+            'cf_870' => '',
+            'id' => '12x16'
+        );
+```
+
+Response:
+``php
+(
+    [code] => MANDATORY_FIELDS_MISSING
+    [message] => cf_872 does not have a value
+)
+```
+
+
 
 **Revise**
 
-Similar to Update operation this operation is used to update the values of a particular Record. Unlike update operation where all the fields should be mapped, in Revise operation key value map should be only for the specific fields that needs to be updated.
+Revise operation is similar to the update operations but with two differences:
+1. You can send only the fields which you want to update
+2. if any mandatory field is missing in the request its value would be picked up by the CRM
 
 POST endpoint/revise
 
 element=convert_into_json_string({id:record_id, field1:revalue1, field2:value2})
+ 
+Request:
 
+```php
+Array(
+            'firstname' => 'Test First Name',
+            'mobile' => '1111111',
+			'id' => '12x16'
+		);
+```
+
+Response:
+
+```php
+Array
+(
+    [salutationtype] => Mr.
+    [firstname] => Test First Name
+    [contact_no] => CON15
+    [phone] => 
+    [lastname] => 001
+    [mobile] => 1111111
+    [account_id] => 
+    [homephone] => 
+    [leadsource] => 
+    [otherphone] => 
+    [title] => 
+    [fax] => 
+    [department] => 
+    [birthday] => 
+    [email] => 
+    [contact_id] => 
+    [assistant] => 
+    [secondaryemail] => 
+    [assistantphone] => 
+    [donotcall] => 0
+    [emailoptout] => 0
+    [assigned_user_id] => 19x1
+    [reference] => 0
+    [notify_owner] => 0
+    [createdtime] => 2019-05-05 19:20:48
+    [modifiedtime] => 2019-08-05 14:32:01
+    [modifiedby] => 19x1
+    [portal] => 0
+    [support_start_date] => 
+    [support_end_date] => 
+    [mailingstreet] => 
+    [otherstreet] => 
+    [mailingcity] => 
+    [othercity] => 
+    [mailingstate] => 
+    [otherstate] => 
+    [mailingzip] => 
+    [otherzip] => 
+    [mailingcountry] => 
+    [othercountry] => 
+    [mailingpobox] => 
+    [otherpobox] => 
+    [imagename] => 
+    [description] => 
+    [isconvertedfromlead] => 0
+    [source] => WEBSERVICE
+    [starred] => 0
+    [tags] => 
+    [cf_852] => 
+    [cf_854] => 
+    [cf_856] => 
+    [cf_858] => 
+    [cf_860] => 
+    [cf_862] => 
+    [cf_864] => 
+    [cf_866] => 
+    [cf_868] => 
+    [cf_870] => 
+    [cf_872] => 00:00
+    [id] => 12x16
+    [label] => 1111111
+)
+```
+
+Observe that we have not passed any mandatory field value int eh above call.
 
 Note: id of the record is always required
 
