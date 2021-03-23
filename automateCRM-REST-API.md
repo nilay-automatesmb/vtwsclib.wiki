@@ -1,4 +1,4 @@
-# **Documentation for Vtiger Open Source REST API**
+# **Documentation for automateCRM REST API**
 
 ## **Endpoint**
 
