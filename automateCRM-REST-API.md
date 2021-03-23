@@ -7,7 +7,7 @@ The endpoint for REST API is <your crm url>/webservice.php
 
 ## **Authentication**
 
-Vtiger Open Source has a step Login/Authentication process, for which the following  parameters are required:
+Login/Authentication process, for which the following  parameters are required:
 
 1. url
 2. Username
