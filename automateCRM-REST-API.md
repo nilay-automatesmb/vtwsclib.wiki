@@ -19,6 +19,12 @@ Access key for the user can be obtained from CRM Settings > Users and Role Manag
 
 While using the client libraries, doLogin operation should be called with the username and access key as the parameters.
 
+To get the sessionName:
+
+1. Perform the getchallenge operation. Which will return a service token.
+2. Generate a MD5 hash of service token + user access key.
+3. Perform the login operation with the accessKey value being the MD5 hash generated in previous step.
+
 
 ## **Operations**
 
